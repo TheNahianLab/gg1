@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+   
+<header class="bg-white shadow-sm sticky top-0 z-50">
+ <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between h-auto min-h-[72px]">
+
+
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+           
+<!-- Logo -->
+<div class="logo-wrap">
+    <img src="logo.png" alt="Tutor BD Logo">
+</div>
+
+
+        </div>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Home</a>
+            <a href="about.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">About</a>
+            <a href="application.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Tutor Request</a>
+            <a href="jobs.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Jobs</a>
+            <a href="tutor.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Tutors</a>
+        </div>
+
+        <!-- Right Side (Desktop Auth + Mobile Buttons + Hamburger) -->
+        <div class="flex items-center gap-3">
+
+            <!-- Desktop Auth Buttons -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="login.html"
+                   class="px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium text-sm hover:bg-gray-100 transition">
+                    Log In
+                </a>
+                <a href="signup.html"
+                   class="px-6 py-2 rounded-lg bg-blue-600 text-white font-medium text-sm hover:bg-blue-700 transition">
+                    Sign Up
+                </a>
+            </div>
+
+            <!-- Mobile Auth Buttons (Beside Menu Icon) -->
+            <div class="flex md:hidden items-center gap-2">
+                <a href="login.html"
+                   class="px-3 py-1.5 rounded-md border border-gray-300 text-gray-700 text-xs font-medium">
+                    Log In
+                </a>
+                <a href="signup.html"
+                   class="px-3 py-1.5 rounded-md bg-blue-600 text-white text-xs font-medium">
+                    Sign Up
+                </a>
+            </div>
+
+            <!-- Hamburger (Mobile) -->
+            <button id="hamburger" class="md:hidden flex flex-col gap-1">
+                <span class="w-6 h-0.5 bg-gray-800"></span>
+                <span class="w-6 h-0.5 bg-gray-800"></span>
+                <span class="w-6 h-0.5 bg-gray-800"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+        <div class="px-4 py-4 space-y-3">
+            <a href="index.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Home</a>
+            <a href="about.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">About</a>
+            <a href="application.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Tutor Request</a>
+            <a href="jobs.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Jobs</a>
+            <a href="tutor.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Tutors</a>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+</script>
+
+
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap');
+        
+        * {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .job-card {
+            background: white;
+            border: 1px solid #e0e7ff;
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0369a1 0%, #06b6d4 100%);
+        }
+
+        .job-card:hover {
+            border-color: #0369a1;
+            box-shadow: 0 20px 40px rgba(3, 105, 161, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .job-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin: 0 0 8px 0;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .meta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: #f0f9ff;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #0369a1;
+            font-weight: 500;
+        }
+
+        .salary-badge {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .job-description {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .job-footer {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(3, 105, 161, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0369a1;
+            padding: 10px 24px;
+            border: 2px solid #0369a1;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f9ff;
+        }
+
+        .featured-tag {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+
+        .page-subtitle {
+            font-size: 18px;
+            color: #475569;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .jobs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 32px;
+            }
+
+            .jobs-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .job-card {
+                padding: 20px;
+            }
+
+            .job-footer {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-white to-cyan-50">
+  <div class="page-header">
+    <h1 class="page-title gradient-text">Available Tuition Jobs</h1>
+    <p class="page-subtitle">Explore exciting tutoring opportunities and start earning with TUTOR BD today</p>
+</div>
+
+<div class="container mx-auto px-6 pb-20">
+    <div class="jobs-container">
+
+        <!-- Job Card 1 -->
+        <div class="job-card">
+            <div class="featured-tag">Featured</div>
+            <h3 class="job-title">Mathematics Tutor - Class 10</h3>
+            <div class="job-meta">
+                <span class="meta-badge salary-badge">৳ 800-1200/hour</span>
+                <span class="meta-badge">Full-time</span>
+                <span class="meta-badge">Gulshan</span>
+            </div>
+            <p class="job-description">Looking for experienced Mathematics tutor for Class 10 students. Focus on board exam preparation with proven track record.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">3+ Years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Students/Week</span>
+                    <span class="detail-value">4-6</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hours/Week</span>
+                    <span class="detail-value">15-20</span>
+                </div>
+            </div>
+            <div class="job-footer">
+                <button class="btn-primary" onclick="window.location.href='description.html?job=math-class10'">Apply Now</button>
+                <button class="btn-secondary" onclick="window.location.href='description.html?job=math-class10'">View Details</button>
+            </div>
+        </div>
+
+        <!-- Job Card 2 -->
+        <div class="job-card">
+            <h3 class="job-title">English Language Tutor</h3>
+            <div class="job-meta">
+                <span class="meta-badge salary-badge">৳ 600-900/hour</span>
+                <span class="meta-badge">Part-time</span>
+                <span class="meta-badge">Dhanmondi</span>
+            </div>
+            <p class="job-description">Seek qualified English tutor for HSC students. Emphasis on spoken English, grammar, and literature comprehension.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">2+ Years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Students/Week</span>
+                    <span class="detail-value">3-4</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hours/Week</span>
+                    <span class="detail-value">12-18</span>
+                </div>
+            </div>
+            <div class="job-footer">
+                <button class="btn-primary" onclick="window.location.href='description.html?job=english-hsc'">Apply Now</button>
+                <button class="btn-secondary" onclick="window.location.href='description.html?job=english-hsc'">View Details</button>
+            </div>
+        </div>
+
+        <!-- Job Card 3 -->
+        <div class="job-card">
+            <h3 class="job-title">Science Tutor - Physics & Chemistry</h3>
+            <div class="job-meta">
+                <span class="meta-badge salary-badge">৳ 900-1400/hour</span>
+                <span class="meta-badge">Full-time</span>
+                <span class="meta-badge">Banani</span>
+            </div>
+            <p class="job-description">Expert Physics and Chemistry tutor required for SSC & HSC. Strong conceptual knowledge and experimental understanding needed.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">4+ Years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Students/Week</span>
+                    <span class="detail-value">5-7</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hours/Week</span>
+                    <span class="detail-value">20-25</span>
+                </div>
+            </div>
+            <div class="job-footer">
+                <button class="btn-primary" onclick="window.location.href='description.html?job=science-ssc-hsc'">Apply Now</button>
+                <button class="btn-secondary" onclick="window.location.href='description.html?job=science-ssc-hsc'">View Details</button>
+            </div>
+        </div>
+
+        <!-- Job Card 4 -->
+        <div class="job-card">
+            <h3 class="job-title">Bengali Literature Tutor</h3>
+            <div class="job-meta">
+                <span class="meta-badge salary-badge">৳ 500-800/hour</span>
+                <span class="meta-badge">Part-time</span>
+                <span class="meta-badge">Mirpur</span>
+            </div>
+            <p class="job-description">Dedicated Bengali tutor for Class 9-10. Expertise in literature analysis, essay writing, and creative composition.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">2+ Years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Students/Week</span>
+                    <span class="detail-value">3-5</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hours/Week</span>
+                    <span class="detail-value">10-15</span>
+                </div>
+            </div>
+            <div class="job-footer">
+                <button class="btn-primary" onclick="window.location.href='description.html?job=bengali-class9-10'">Apply Now</button>
+                <button class="btn-secondary" onclick="window.location.href='description.html?job=bengali-class9-10'">View Details</button>
+            </div>
+        </div>
+
+        <!-- Job Card 5 -->
+        <div class="job-card">
+            <div class="featured-tag">Featured</div>
+            <h3 class="job-title">IELTS Preparation Tutor</h3>
+            <div class="job-meta">
+                <span class="meta-badge salary-badge">৳ 1200-1800/hour</span>
+                <span class="meta-badge">Full-time</span>
+                <span class="meta-badge">Uttara</span>
+            </div>
+            <p class="job-description">Experienced IELTS trainer needed for exam preparation. Knowledge of all bands and test strategies essential.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">5+ Years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Students/Week</span>
+                    <span class="detail-value">6-8</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hours/Week</span>
+                    <span class="detail-value">25-30</span>
+                </div>
+            </div>
+            <div class="job-footer">
+                <button class="btn-primary" onclick="window.location.href='description.html?job=ielts-prep'">Apply Now</button>
+                <button class="btn-secondary" onclick="window.location.href='description.html?job=ielts-prep'">View Details</button>
+            </div>
+        </div>
+
+        <!-- Job Card 6 -->
+        <div class="job-card">
+            <h3 class="job-title">Computer Science Tutor</h3>
+            <div class="job-meta">
+                <span class="meta-badge salary-badge">৳ 1000-1500/hour</span>
+                <span class="meta-badge">Part-time</span>
+                <span class="meta-badge">Mohakhali</span>
+            </div>
+            <p class="job-description">CS tutor for HSC and programming basics. C++, Java knowledge and competitive coding guidance required.</p>
+            <div class="job-details">
+                <div class="detail-item">
+                    <span class="detail-label">Experience</span>
+                    <span class="detail-value">3+ Years</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Students/Week</span>
+                    <span class="detail-value">4-6</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Hours/Week</span>
+                    <span class="detail-value">15-20</span>
+                </div>
+            </div>
+            <div class="job-footer">
+                <button class="btn-primary" onclick="window.location.href='description.html?job=cs-hsc'">Apply Now</button>
+                <button class="btn-secondary" onclick="window.location.href='description.html?job=cs-hsc'">View Details</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    <script>
+        // Add click animation
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.classList.contains('btn-primary')) {
+                    const ripple = document.createElement('span');
+                    ripple.style.pointerEvents = 'none';
+                    ripple.style.position = 'absolute';
+                    ripple.style.width = '20px';
+                    ripple.style.height = '20px';
+                    ripple.style.background = 'rgba(255,255,255,0.5)';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.transform = 'scale(1)';
+                    ripple.style.animation = 'ripple 0.6s ease-out';
+                    this.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 600);
+                }
+            });
+        });
+
+        // Save job functionality
+        document.querySelectorAll('.btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.textContent = this.textContent === 'Save' ? 'Saved ✓' : 'Save';
+                this.style.background = this.textContent === 'Saved ✓' ? '#dcfce7' : 'white';
+                this.style.color = this.textContent === 'Saved ✓' ? '#15803d' : '#0369a1';
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+
+   <!-- Footer -->
+<footer class="w-full bg-white border-t border-gray-200">
+
+    <!-- Top Section -->
+    <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+        <div class="logo-wrap flex justify-center mb-8">
+            <img src="logo.png" alt="Website Logo" class="h-12 md:h-14 object-contain">
+        </div>
+       
+    </div>
+
+    <!-- Middle Section -->
+    <div class="border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-4 text-center">
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap justify-center gap-3 text-sm text-gray-800 mb-4">
+                <a href="#" class="hover:underline">About</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="hover:underline">Disclaimer & Privacy Policy</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="hover:underline">Contact</a>
+            </nav>
+
+            <!-- Social Icons -->
+            <div class="flex justify-center items-center gap-4 mt-2">
+
+                <a href="https://facebook.com" title="Facebook" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-blue-600 hover:text-white transition">
+                    <i class="ri-facebook-fill text-lg"></i>
+                </a>
+
+                <a href="https://twitter.com" title="Twitter" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-sky-500 hover:text-white transition">
+                    <i class="ri-twitter-fill text-lg"></i>
+                </a>
+
+                <a href="https://instagram.com" title="Instagram" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-pink-500 hover:text-white transition">
+                    <i class="ri-instagram-fill text-lg"></i>
+                </a>
+
+                <a href="https://linkedin.com" title="LinkedIn" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-blue-700 hover:text-white transition">
+                    <i class="ri-linkedin-fill text-lg"></i>
+                </a>
+
+                <a href="https://youtube.com" title="YouTube" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-red-600 hover:text-white transition">
+                    <i class="ri-youtube-fill text-lg"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bg-[#1f2b4d]">
+        <div class="max-w-7xl mx-auto px-4 py-3 text-center">
+            <p class="text-sm text-white">© 2026, Tutor Bangladesh. All Rights Reserved.</p>
+        </div>
+    </div>
+
+</footer>
+
+
+<!-- Footer End -->
+ <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+ 
+
+
+
+
+
+    <script src="script.js"></script>
+
+
+</body>
+</html>

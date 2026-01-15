@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor Bangladesh - Sign Up</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        main.main {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #f9fafb;
+            padding: 20px;
+        }
+
+        :root {
+            --primary-blue: #1e40af;
+            --primary-light: #3b82f6;
+            --accent-orange: #f97316;
+            --success-green: #10b981;
+            --background-light: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border-light: #e5e7eb;
+            --white: #ffffff;
+        }
+
+        .signup-container {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .signup-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .signup-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .signup-header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px;
+            background: var(--background-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            position: relative;
+        }
+
+        .step-item::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 60%;
+            width: 40%;
+            height: 2px;
+            background: var(--border-light);
+        }
+
+        .step-item:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border-light);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 8px;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .step-item.active .step-number {
+            background: var(--accent-orange);
+            color: var(--white);
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.2);
+        }
+
+        .step-item.completed .step-number {
+            background: var(--success-green);
+            color: var(--white);
+        }
+
+        .step-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .step-item.active .step-label {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .signup-content {
+            padding: 40px 30px;
+            min-height: 400px;
+        }
+
+        .step-form {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .step-form.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--background-light);
+            color: var(--text-dark);
+            border: 2px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-light);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .success-modal.show {
+            display: flex;
+        }
+
+        .success-content {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            color: var(--white);
+            animation: checkmark 0.6s ease;
+        }
+
+        @keyframes checkmark {
+            0% {
+                transform: scale(0) rotate(-45deg);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1) rotate(0);
+            }
+        }
+
+        .success-content h2 {
+            font-size: 24px;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .success-content p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .success-btn {
+            background: linear-gradient(135deg, var(--success-green) 0%, #059669 100%);
+            color: var(--white);
+            padding: 12px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .success-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .role-card {
+            padding: 25px;
+            border: 2px solid var(--border-light);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .role-card h4 {
+            color: var(--text-dark);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .role-card p {
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .signup-header {
+                padding: 30px 20px;
+            }
+
+            .signup-content {
+                padding: 25px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .step-indicator {
+                padding: 20px;
+            }
+
+            .step-label {
+                display: none;
+            }
+
+            .success-content {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Navigation Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between h-auto min-h-[72px]">
+            <div class="flex items-center gap-3">
+                <div class="logo-wrap">
+                    <img src="logo.png" alt="Tutor BD Logo">
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Home</a>
+                <a href="about.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">About</a>
+                <a href="application.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Tutor Request</a>
+                <a href="jobs.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Jobs</a>
+                <a href="tutor.html" class="text-gray-700 font-medium text-sm hover:text-blue-600">Tutors</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="login.html" class="px-6 py-2 rounded-lg border border-gray-300 text-gray-700 font-medium text-sm hover:bg-gray-100 transition">Log In</a>
+                    <a href="index.html" class="px-6 py-2 rounded-lg bg-blue-600 text-white font-medium text-sm hover:bg-blue-700 transition">Home</a>
+                </div>
+
+                <div class="flex md:hidden items-center gap-2">
+                    <a href="login.html" class="px-3 py-1.5 rounded-md border border-gray-300 text-gray-700 text-xs font-medium">Log In</a>
+                    <a href="index.html" class="px-3 py-1.5 rounded-md bg-blue-600 text-white text-xs font-medium">Home</a>
+                </div>
+
+                <button id="hamburger" class="md:hidden flex flex-col gap-1">
+                    <span class="w-6 h-0.5 bg-gray-800"></span>
+                    <span class="w-6 h-0.5 bg-gray-800"></span>
+                    <span class="w-6 h-0.5 bg-gray-800"></span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-4 py-4 space-y-3">
+                <a href="index.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Home</a>
+                <a href="about.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">About</a>
+                <a href="application.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Tutor Request</a>
+                <a href="jobs.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Jobs</a>
+                <a href="tutor.html" class="block text-gray-700 font-medium py-2 hover:text-blue-600">Tutors</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Signup Form -->
+    <main class="main">
+        <section class="signup-container">
+            <!-- Header Section -->
+            <section class="signup-header">
+                <h1>Join TUTOR BD</h1>
+                <p>Create your account in just 5 easy steps</p>
+            </section>
+
+            <!-- Step Indicator -->
+            <section class="step-indicator">
+                <div class="step-item active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Role</div>
+                </div>
+                <div class="step-item" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Personal</div>
+                </div>
+                <div class="step-item" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Details</div>
+                </div>
+                <div class="step-item" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Address</div>
+                </div>
+                <div class="step-item" data-step="5">
+                    <div class="step-number">5</div>
+                    <div class="step-label">Verify</div>
+                </div>
+            </section>
+
+            <!-- Form Content -->
+            <section class="signup-content">
+                <!-- Step 1: Role Selection -->
+                <section class="step-form active">
+                    <h3 class="step-title">Choose Your Role</h3>
+                    <form id="step1Form">
+                        <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                            <label style="flex: 1; cursor: pointer;">
+                                <input type="radio" name="role" value="guardian" style="display: none;">
+                                <div class="role-card">
+                                    <img src="https://tutorprovide.com/assets/gurdian-qZ8bYXOc.png" alt="Guardian" style="width: 80px; height: 80px; margin: 0 auto 15px; object-fit: contain;">
+                                    <h4>Guardian</h4>
+                                    <p>Find tutors for your children</p>
+                                </div>
+                            </label>
+                            <label style="flex: 1; cursor: pointer;">
+                                <input type="radio" name="role" value="tutor" style="display: none;">
+                                <div class="role-card">
+                                    <img src="https://tutorprovide.com/assets/tutor-BHAB1J5X.png" alt="Tutor" style="width: 80px; height: 80px; margin: 0 auto 15px; object-fit: contain;">
+                                    <h4>Tutor</h4>
+                                    <p>Share your expertise and earn</p>
+                                </div>
+                            </label>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Step 2: Personal Information -->
+                <section class="step-form">
+                    <h3 class="step-title">Personal Information</h3>
+                    <form id="step2Form">
+                        <div class="form-group">
+                            <label for="fullName">Full Name *</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of Birth *</label>
+                                <input type="date" id="dob" required>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Step 3: Guardian Information -->
+                <section class="step-form" id="guardianForm" style="display: none;">
+                    <h3 class="step-title">Guardian Information</h3>
+                    <form id="step3GuardianForm">
+                        <div class="form-group">
+                            <label for="childName">Child's Name *</label>
+                            <input type="text" id="childName" placeholder="Enter your child's name" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="childAge">Child's Age *</label>
+                                <input type="number" id="childAge" placeholder="Age" min="1" max="25" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="childClass">Class/Grade *</label>
+                                <select id="childClass" required>
+                                    <option value="">Select Class</option>
+                                    <option value="1">Class 1</option>
+                                    <option value="2">Class 2</option>
+                                    <option value="3">Class 3</option>
+                                    <option value="4">Class 4</option>
+                                    <option value="5">Class 5</option>
+                                    <option value="6">Class 6</option>
+                                    <option value="7">Class 7</option>
+                                    <option value="8">Class 8</option>
+                                    <option value="9">Class 9</option>
+                                    <option value="10">Class 10</option>
+                                    <option value="11">Class 11</option>
+                                    <option value="12">Class 12</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subjects">Subjects Needed *</label>
+                            <input type="text" id="subjects" placeholder="e.g., Math, English, Science" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutionType">Type of Tuition *</label>
+                            <select id="tutionType" required>
+                                <option value="">Select Type</option>
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                                <option value="both">Both Online & Offline</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="budget">Budget (BDT/hour) *</label>
+                            <input type="number" id="budget" placeholder="Enter your budget" required>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Step 3: Tutor Information -->
+                <section class="step-form" id="tutorForm" style="display: none;">
+                    <h3 class="step-title">Teaching Information</h3>
+                    <form id="step3TutorForm">
+                        <div class="form-group">
+                            <label for="experience">Years of Experience *</label>
+                            <select id="experience" required>
+                                <option value="">Select Experience</option>
+                                <option value="fresher">Fresher (0-1 year)</option>
+                                <option value="1-3">1-3 Years</option>
+                                <option value="3-5">3-5 Years</option>
+                                <option value="5+">5+ Years</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorSubjects">Subjects You Teach *</label>
+                            <input type="text" id="tutorSubjects" placeholder="e.g., Math, Physics, English" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="qualifications">Qualifications *</label>
+                            <input type="text" id="qualifications" placeholder="e.g., B.Sc in Physics, M.A in English" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="hourlyRate">Hourly Rate (BDT) *</label>
+                            <input type="number" id="hourlyRate" placeholder="Enter your hourly rate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="tutorType">Teaching Type *</label>
+                            <select id="tutorType" required>
+                                <option value="">Select Type</option>
+                                <option value="online">Online</option>
+                                <option value="offline">Offline</option>
+                                <option value="both">Both Online & Offline</option>
+                            </select>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Step 4: Address Details -->
+                <section class="step-form">
+                    <h3 class="step-title">Address Details</h3>
+                    <form id="step4AddressForm">
+                        <div class="form-group">
+                            <label for="division">Division/State *</label>
+                            <select id="division" required>
+                                <option value="">Select Division</option>
+                                <option value="dhaka">Dhaka</option>
+                                <option value="chittagong">Chittagong</option>
+                                <option value="khulna">Khulna</option>
+                                <option value="rajshahi">Rajshahi</option>
+                                <option value="barisal">Barisal</option>
+                                <option value="sylhet">Sylhet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="district">District *</label>
+                            <input type="text" id="district" placeholder="Enter your district" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Area *</label>
+                            <input type="text" id="area" placeholder="Enter your area/locality" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Complete Address *</label>
+                            <textarea id="address" placeholder="Enter your complete address" required></textarea>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Step 5: Verification -->
+                <section class="step-form">
+                    <h3 class="step-title">Email Verification</h3>
+                    <form id="step5Form">
+                        <div class="form-group">
+                            <label>Verification Code *</label>
+                            <p style="color: var(--text-light); margin-bottom: 15px; font-size: 14px;">We've sent a 6-digit code to your email</p>
+                            <input type="text" id="verificationCode" placeholder="Enter 6-digit code" maxlength="6" pattern="[0-9]{6}" required>
+                        </div>
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p style="color: var(--text-light); font-size: 14px;">Didn't receive code? <button type="button" style="background: none; border: none; color: var(--primary-light); cursor: pointer; font-weight: 600; text-decoration: underline;">Resend</button></p>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Navigation Buttons -->
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="prevBtn" style="display: none;">Back</button>
+                    <button class="btn btn-primary" id="nextBtn">Next</button>
+                </div>
+            </section>
+        </section>
+
+        <!-- Success Modal -->
+        <section class="success-modal" id="successModal">
+            <section class="success-content">
+                <div class="success-icon">✓</div>
+                <h2>Welcome to TUTOR BD!</h2>
+                <p>Your account has been successfully created. Get ready to transform lives through education.</p>
+                <button class="success-btn" onclick="window.location.href='index.html'">Go to Dashboard</button>
+            </section>
+        </section>
+    </main>
+
+   <!-- Footer -->
+<footer class="w-full bg-white border-t border-gray-200">
+
+  <!-- Top Section -->
+    <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+        <div class="logo-wrap flex justify-center mb-8">
+            <img src="logo.png" alt="Website Logo" class="h-12 md:h-14 object-contain">
+        </div>
+
+       
+    </div>
+
+    <!-- Middle Section -->
+    <div class="border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-4 text-center">
+
+            <!-- Navigation -->
+            <nav class="flex flex-wrap justify-center gap-3 text-sm text-gray-800 mb-4">
+                <a href="#" class="hover:underline">About</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="hover:underline">Disclaimer & Privacy Policy</a>
+                <span class="text-gray-400">|</span>
+                <a href="#" class="hover:underline">Contact</a>
+            </nav>
+
+            <!-- Social Icons -->
+            <div class="flex justify-center items-center gap-4 mt-2">
+
+                <a href="https://facebook.com" title="Facebook" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-blue-600 hover:text-white transition">
+                    <i class="ri-facebook-fill text-lg"></i>
+                </a>
+
+                <a href="https://twitter.com" title="Twitter" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-sky-500 hover:text-white transition">
+                    <i class="ri-twitter-fill text-lg"></i>
+                </a>
+
+                <a href="https://instagram.com" title="Instagram" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-pink-500 hover:text-white transition">
+                    <i class="ri-instagram-fill text-lg"></i>
+                </a>
+
+                <a href="https://linkedin.com" title="LinkedIn" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-blue-700 hover:text-white transition">
+                    <i class="ri-linkedin-fill text-lg"></i>
+                </a>
+
+                <a href="https://youtube.com" title="YouTube" target="_blank"
+                   class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 
+                          hover:bg-red-600 hover:text-white transition">
+                    <i class="ri-youtube-fill text-lg"></i>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bg-[#1f2b4d]">
+        <div class="max-w-7xl mx-auto px-4 py-3 text-center">
+            <p class="text-sm text-white">© 2026, Tutor Bangladesh. All Rights Reserved.</p>
+        </div>
+    </div>
+
+</footer>
+
+
+    <!-- Fixed JavaScript - removed duplicate script block and improved form handling -->
+    <script>
+        let currentStep = 1;
+        let totalSteps = 5;
+        let selectedRole = null;
+
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const successModal = document.getElementById('successModal');
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // Mobile menu toggle
+        hamburger.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Role selection handler
+        document.querySelectorAll('input[name="role"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                selectedRole = this.value;
+                document.querySelectorAll('input[name="role"]').forEach(r => {
+                    const card = r.parentElement.querySelector('.role-card');
+                    if (r === this) {
+                        card.style.borderColor = 'var(--primary-light)';
+                        card.style.background = 'rgba(59, 130, 246, 0.05)';
+                    } else {
+                        card.style.borderColor = 'var(--border-light)';
+                        card.style.background = 'transparent';
+                    }
+                });
+            });
+        });
+
+        nextBtn.addEventListener('click', handleNext);
+        prevBtn.addEventListener('click', handlePrev);
+
+        function handleNext() {
+            if (currentStep === 1) {
+                if (!selectedRole) {
+                    alert('Please select a role to continue');
+                    return;
+                }
+            }
+
+            if (validateStep(currentStep)) {
+                if (currentStep === totalSteps) {
+                    showSuccess();
+                } else {
+                    currentStep++;
+                    updateUI();
+                }
+            }
+        }
+
+        function handlePrev() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function updateUI() {
+            // Hide all forms
+            document.querySelectorAll('.step-form').forEach(form => {
+                form.classList.remove('active');
+            });
+
+            if (currentStep === 1) {
+                document.querySelectorAll('.step-form')[0].classList.add('active');
+            } else if (currentStep === 2) {
+                document.querySelectorAll('.step-form')[1].classList.add('active');
+            } else if (currentStep === 3) {
+                if (selectedRole === 'guardian') {
+                    document.getElementById('guardianForm').classList.add('active');
+                } else if (selectedRole === 'tutor') {
+                    document.getElementById('tutorForm').classList.add('active');
+                }
+            } else if (currentStep === 4) {
+                // Step 4 is the 5th step-form (index 4)
+                document.querySelectorAll('.step-form')[4].classList.add('active');
+            } else if (currentStep === 5) {
+                // Step 5 is the 6th step-form (index 5)
+                document.querySelectorAll('.step-form')[5].classList.add('active');
+            }
+
+            // Update step indicators
+            document.querySelectorAll('.step-item').forEach((item, index) => {
+                item.classList.remove('active', 'completed');
+                if (index + 1 < currentStep) {
+                    item.classList.add('completed');
+                } else if (index + 1 === currentStep) {
+                    item.classList.add('active');
+                }
+            });
+
+            // Update button visibility
+            prevBtn.style.display = currentStep === 1 ? 'none' : 'flex';
+            nextBtn.textContent = currentStep === totalSteps ? 'Complete Sign Up' : 'Next';
+
+            // Scroll to top
+            document.querySelector('.signup-content').scrollTop = 0;
+        }
+
+        function validateStep(step) {
+            let form;
+            if (step === 1) {
+                return true;
+            } else if (step === 2) {
+                form = document.getElementById('step2Form');
+            } else if (step === 3) {
+                form = selectedRole === 'guardian' ? document.getElementById('step3GuardianForm') : document.getElementById('step3TutorForm');
+            } else if (step === 4) {
+                form = document.getElementById('step4AddressForm');
+            } else if (step === 5) {
+                form = document.getElementById('step5Form');
+            }
+
+            if (!form) return true;
+
+            const inputs = form.querySelectorAll('input, select, textarea');
+            for (let input of inputs) {
+                if (input.hasAttribute('required') && !input.value.trim()) {
+                    input.style.borderColor = '#ef4444';
+                    input.focus();
+                    return false;
+                }
+                input.style.borderColor = '';
+            }
+            return true;
+        }
+
+        function showSuccess() {
+            successModal.classList.add('show');
+        }
+    </script>
+</body>
+</html>
